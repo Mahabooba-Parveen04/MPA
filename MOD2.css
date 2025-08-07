@@ -1,0 +1,15 @@
+.song-list ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.song-list li {
+    padding: 10px;
+    background-color: #7021ba;
+    margin-bottom: 5px;
+    cursor: pointer;
+}
+
+.song-list li:hover {
+    background-color: #480606;
+}

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File Explorer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="file-explorer">
+        <!-- Tree View for Directories -->
+        <div class="tree-view">
+            <h3>Directories</h3>
+            <ul id="directoryTree">
+                <!-- Directories will be dynamically populated here -->
+            </ul>
+        </div>
+
+        <!-- List View for Files -->
+        <div class="list-view">
+            <h3>Files</h3>
+            <table id="fileList">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Type</th>
+                        <th>Path</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- File details will be populated here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

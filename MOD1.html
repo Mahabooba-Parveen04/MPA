@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Player with Playlist</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            height: 100vh;
+            background-color: #6d86e1;
+        }
+        #controls {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 10px;
+            flex: 1; /* Take remaining space */
+            margin-right: 20px;
+        }
+        #playlist {
+            width: 200px;
+            list-style: none;
+            padding: 10px;
+            background: #060000;
+            box-shadow: 0 0 10px rgba(16, 1, 1, 0.97);
+            overflow-y: auto;
+        }
+        #playlist li {
+            padding: 10px;
+            background: #fffeff;
+            margin: 5px 0;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        #playlist li:hover {
+            background: #d399fa;
+        }
+        .active {
+            background: #55557c; /* Highlight active track */
+        }
+        #controlBar {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start; /* Align items to the start */
+            margin-bottom: 20px;
+        }
+        button {
+            margin: 0 5px;
+        }
+        /* Three dots menu styles */
+        .menu {
+            display: none;
+            position: absolute;
+            background: white;
+            border: 1px solid #ccc;
+            padding: 10px;
+            z-index: 1;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(233, 227, 227, 0.841);
+        }
+        .dots {
+            cursor: pointer;
+            padding: 5px;
+            border: none;
+            background: none;
+            font-size: 20px;
+            outline: none;
+        }
+    </style>
+</head>
+<body>
+    <h1>Music Player</h1>
+
+    <!-- Control Panel -->
+    <div id="controls">
+        <audio id="audioPlayer" controls>
+            <source id="audioSource" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+
+        <div id="controlBar">
+            <button id="playBtn">Play</button>
+            <button id="pauseBtn">Pause</button>
+            <button id="prevBtn">Previous</button>
+            <button id="nextBtn">Next</button>
+
+            <!-- Three Dots Menu for Volume and Speed Control -->
+            <button class="dots" id="menuBtn">⋮</button>
+            <div class="menu" id="controlMenu">
+                <label for="volumeControl">Volume:</label>
+                <input type="range" id="volumeControl" min="0" max="1" step="0.1" value="1" /><br>
+                <label for="speedControl">Speed:</label>
+                <select id="speedControl">
+                    <option value="0.5">0.5x</option>
+                    <option value="1" selected>1x</option>
+                    <option value="1.5">1.5x</option>
+                    <option value="2">2x</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Playlist -->
+    <ul id="playlist"></ul>
+
+    <script>
+        const audioPlayer = document.getElementById('audioPlayer');
+        const audioSource = document.getElementById('audioSource');
+        const playlist = document.getElementById('playlist');
+        const volumeControl = document.getElementById('volumeControl');
+        const speedControl = document.getElementById('speedControl');
+        const controlMenu = document.getElementById('controlMenu');
+        const menuBtn = document.getElementById('menuBtn');
+
+        const audioFiles = []; // Initialize an empty array for dynamic audio files
+        const songNames = [
+            'Song 1.mp3',
+            'Song 2.mp3',
+            'Song 3.mp3',
+            'Song 4.mp3',
+            'Song 5.mp3',
+            'Song 6.mp3',
+            'Song 7.mp3',
+            'Song 8.mp3',
+            'Song 9.mp3',
+            'Song 10.mp3',
+            'Song 11.mp3',
+            'Song 12.mp3',
+            'Song 13.mp3',
+            'Song 14.mp3',
+            'Song 15.mp3',
+            'Song 16.mp3',
+            'harry_potter_1.mp3'
+        ]; // Array of song file names
+
+        const basePath = 'music/'; // Base path for the songs
+
+        // Loop to generate song paths dynamically
+        songNames.forEach(song => {
+            audioFiles.push(`${basePath}${song}`);
+        });
+
+        let currentTrack = 0; // Index to track the current song
+
+        // Function to load and play a song by its index
+        function loadTrack(index) {
+            audioSource.src = audioFiles[index];
+            audioPlayer.load();
+            audioPlayer.play();
+            highlightCurrentTrack(index);
+        }
+
+        // Function to highlight the current track in the playlist
+        function highlightCurrentTrack(index) {
+            const items = playlist.querySelectorAll('li');
+            items.forEach(item => item.classList.remove('active'));
+            items[index].classList.add('active');
+        }
+
+        // Load the playlist when the page loads
+        window.onload = () => {
+            // Populate the playlist
+            songNames.forEach((song, index) => {
+                const li = document.createElement('li');
+                li.textContent = song;
+                li.addEventListener('click', () => {
+                    currentTrack = index; // Update current track
+                    loadTrack(currentTrack); // Load the selected track
+                });
+                playlist.appendChild(li);
+            });
+        };
+
+        // Event listener for "Play" button
+        document.getElementById('playBtn').addEventListener('click', () => {
+            if (audioSource.src === '') {
+                // Load the first track if no track is loaded
+                loadTrack(0);
+            } else {
+                audioPlayer.play();
+            }
+        });
+
+        // Event listener for "Pause" button
+        document.getElementById('pauseBtn').addEventListener('click', () => {
+            audioPlayer.pause();
+        });
+
+        // Event listener for "Previous" button
+        document.getElementById('prevBtn').addEventListener('click', () => {
+            currentTrack = (currentTrack > 0) ? currentTrack - 1 : audioFiles.length - 1;
+            loadTrack(currentTrack);
+        });
+
+        // Event listener for "Next" button
+        document.getElementById('nextBtn').addEventListener('click', () => {
+            currentTrack = (currentTrack < audioFiles.length - 1) ? currentTrack + 1 : 0;
+            loadTrack(currentTrack);
+        });
+
+        // Volume control event listener
+        volumeControl.addEventListener('input', (event) => {
+            audioPlayer.volume = event.target.value;
+        });
+
+        // Speed control event listener
+        speedControl.addEventListener('change', (event) => {
+            audioPlayer.playbackRate = event.target.value;
+        });
+
+        // Toggle control menu visibility
+        menuBtn.addEventListener('click', () => {
+            controlMenu.style.display = controlMenu.style.display === 'block' ? 'none' : 'block';
+        });
+
+        // Automatically play the next track when the current one ends (loop through tracks)
+        audioPlayer.addEventListener('ended', () => {
+            currentTrack = (currentTrack < audioFiles.length - 1) ? currentTrack + 1 : 0;
+            loadTrack(currentTrack);
+        });
+
+        // Close menu when clicking outside of it
+        window.addEventListener('click', (event) => {
+            if (!menuBtn.contains(event.target) && !controlMenu.contains(event.target)) {
+                controlMenu.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
